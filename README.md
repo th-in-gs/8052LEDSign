@@ -70,7 +70,9 @@ it was when the dumps were made:
     0x0000);
   - data 0x0000–0x3FFF is the same half as code 0x4000–0x7FFF, so the dump
     would overwrite the dumper while it runs.
-- **EA wired to AVR PD2**, as above.
+- **EA wired to AVR PD2**, as above. This is a wire added to the board for
+  the dump. It isn't in the schematic or PCB in `hardware/`, which otherwise
+  match the circuit the dumps were made on.
 
 To run it on later hardware, either restore those two things or move the
 load addresses and the dump destination to suit the new decode.
