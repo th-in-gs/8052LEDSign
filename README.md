@@ -55,6 +55,27 @@ code:
 The 8052's EA pin must be wired to AVR pin PD2.
 
 
+## Hardware revision
+
+This branch is a frozen record, tagged `romdump-v1`. The LED sign continues on
+`main`, and its hardware will change. The dumper only works on the circuit as
+it was when the dumps were made:
+
+- **The original 7410/7408 SRAM address decode.** The AVR host assumes that
+  8052 code addresses are the same SRAM cells as AVR addresses, and that 8052
+  data 0x0000–0x3FFF is a different SRAM half from code 0x4000–0x7FFF. The XOR
+  decode described in `docs/RAM:ROM Shadowing.txt` breaks both:
+  - the AVR sees memory as 8052 _data_ space, so the stub and dumper land in
+    the wrong halves (code 0x0000 is AVR 0x4000, and code 0x4000 is AVR
+    0x0000);
+  - data 0x0000–0x3FFF is the same half as code 0x4000–0x7FFF, so the dump
+    would overwrite the dumper while it runs.
+- **EA wired to AVR PD2**, as above.
+
+To run it on later hardware, either restore those two things or move the
+load addresses and the dump destination to suit the new decode.
+
+
 ## Running it
 
 This is built with [PlatformIO](https://platformio.org). On Apple Silicon Macs,
